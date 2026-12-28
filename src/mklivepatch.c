@@ -44,7 +44,7 @@ Symbol *parse_arguments(int argc, const char *argv[], int *sym_to_reloc_count) {
 	for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "-r") == 0 && i + 1 < argc) {
 			Symbol *sym = &syms[*sym_to_reloc_count];
-			if (sscanf(argv[++i], "%[^.].%[^@]@%d,%d", sym->objFile, sym->relSym, &sym->symIndex, &sym->pos) == 4) {
+			if (sscanf(argv[++i], "%55[^.].%511[^@]@%d,%d", sym->objFile, sym->relSym, &sym->symIndex, &sym->pos) == 4) {
 				(*sym_to_reloc_count)++;
 			} else {
 				fprintf(stderr, "Invalid argument format: %s\n", argv[i]);
