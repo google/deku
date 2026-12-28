@@ -739,7 +739,7 @@ static int markSymbolsToCopy(Context *ctx, bool *symToCopy, const char *symbols)
 		const char *symbol = symbols;
 
 		// copy CFI prefix function
-        sprintf(name, "__cfi_%s", symbol);
+        snprintf(name, sizeof(name), "__cfi_%s", symbol);
 		sym = getSymbolByName(ctx->elf, name, &symIndex, false);
 		if (!invalidSym(sym))
 		{
